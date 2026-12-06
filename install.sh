@@ -72,9 +72,13 @@ fi
 # Liga a config do projeto na config do sistema, sem apagar nada.
 ln -sfn "$PROJETO/.config/opencode" "$HOME/.config/opencode"
 # O comando curto: depois desta instalação, basta digitar opencode-termux.
-mkdir -p "$PREFIX/bin"
+mkdir -p "$PREFIX/bin" "$PREFIX/security"
 cp "$PROJETO/bin/opencode-termux" "$PREFIX/bin/opencode-termux"
-chmod +x "$PREFIX/bin/opencode-termux" "$PROJETO/bin/"*.sh "$PROJETO/security/verificar.sh"
+# Os comandos (iniciar, parar, status...) e a verificação moram junto
+# do comando curto, senão o opencode-termux não os encontra.
+cp "$PROJETO/bin/"*.sh "$PREFIX/bin/"
+cp "$PROJETO/security/verificar.sh" "$PREFIX/security/verificar.sh"
+chmod +x "$PREFIX/bin/opencode-termux" "$PREFIX/bin/"*.sh "$PREFIX/security/verificar.sh" "$PROJETO/bin/"*.sh "$PROJETO/security/verificar.sh"
 echo "      pronto."
 
 # --- 7. Proteção contra vazar segredo ---
@@ -96,6 +100,8 @@ echo "      pronto."
 # --- 8. Teste rápido: tudo instalado? ---
 echo "[7/7] Testando se tudo foi instalado..."
 proot-distro login ubuntu --shared-tmp -- bash -c 'command -v node && command -v opencode' >/dev/null
+# O comando do dia a dia também tem que funcionar, não só existir.
+"$PREFIX/bin/opencode-termux" ajuda >/dev/null
 echo "      pronto."
 
 # --- Final: SÓ o que precisa de você, em um só lugar ---
