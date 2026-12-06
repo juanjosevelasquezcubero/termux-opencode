@@ -1,0 +1,45 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# opencode-termux — o comando do dia a dia. Comandos curtos em português.
+# Uso:
+#   opencode-termux iniciar    — liga o OpenCode Web
+#   opencode-termux parar      — desliga com calma
+#   opencode-termux status     — vê se está rodando, a URL e o log
+#   opencode-termux atualizar  — atualiza OpenCode, Node e ferramentas
+#   opencode-termux backup     — salva a config (sem segredos)
+#   opencode-termux verificar  — checa a segurança, só leitura
+#   opencode-termux ajuda      — mostra esta ajuda
+
+# Pasta do projeto: onde este arquivo mora, um nível acima de bin/.
+PROJETO="$(cd "$(dirname "$0")/.." && pwd)"
+# Pasta persistente: logs e PID ficam aqui, não somem ao reiniciar o Termux.
+BASE="$HOME/.local/share/opencode-termux"
+
+# Mostra a ajuda e sai.
+ajuda() {
+  echo "Uso: opencode-termux <comando>"
+  echo ""
+  echo "  iniciar    liga o OpenCode Web"
+  echo "  parar      desliga com calma"
+  echo "  status     vê se está rodando, a URL e o log"
+  echo "  atualizar  atualiza OpenCode, Node e ferramentas"
+  echo "  backup     salva a config (sem segredos)"
+  echo "  verificar  checa a segurança, só leitura"
+  echo "  ajuda      mostra esta ajuda"
+}
+
+# Decide o comando. Sem comando, mostra a ajuda.
+case "${1:-ajuda}" in
+  iniciar)   bash "$PROJETO/bin/iniciar.sh" ;;
+  parar)     bash "$PROJETO/bin/parar.sh" ;;
+  status)    bash "$PROJETO/bin/status.sh" ;;
+  atualizar)
+    echo "Atualizando..."
+    proot-distro login ubuntu --shared-tmp -- bash -c 'apt-get update -qq && apt-get install -y -qq nodejs npm && npm install -g opencode-ai@latest'
+    pkg upgrade -y
+    echo "Pronto. Rode: opencode-termux iniciar"
+    ;;
+  backup)    bash "$PROJETO/bin/backup.sh" ;;
+  verificar) bash "$PROJETO/security/verificar.sh" ;;
+  ajuda|help|--help|-h) ajuda ;;
+  *) echo "Comando desconhecido: $1"; echo ""; ajuda; exit 1 ;;
+esac
