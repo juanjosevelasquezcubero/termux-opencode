@@ -1,0 +1,28 @@
+# Tudo que é segredo, log, processo ou backup fica fora do Git.
+# Se um dia você cometer um erro, este arquivo é a rede de segurança.
+
+# Segredos — nunca vão para o GitHub, nem em repo privado
+.env
+.env.*
+!.env.example
+
+# Chaves SSH e credenciais locais
+.ssh/
+*.pem
+*.key
+
+# Logs, PIDs e URLs do túnel (mudam toda hora)
+*.log
+*.pid
+*.url
+logs/
+tmp/
+
+# Banco local do OpenCode e backups
+*.db
+*.db-journal
+backup-*.tar.gz
+
+# Pastas do sistema e do proot
+node_modules/
+.ubuntu/
