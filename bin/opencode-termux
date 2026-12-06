@@ -9,8 +9,13 @@
 #   opencode-termux verificar  — checa a segurança, só leitura
 #   opencode-termux ajuda      — mostra esta ajuda
 
-# Pasta do projeto: onde este arquivo mora, um nível acima de bin/.
-PROJETO="$(cd "$(dirname "$0")/.." && pwd)"
+# Pasta do projeto: o comando curto mora em $PREFIX/bin, mas os scripts
+# moram no projeto clonado. Procura o projeto no lugar certo primeiro.
+if [ -f "$HOME/termux-opencode/bin/iniciar.sh" ]; then
+  PROJETO="$HOME/termux-opencode"
+else
+  PROJETO="$(cd "$(dirname "$0")/.." && pwd)"
+fi
 # Pasta persistente: logs e PID ficam aqui, não somem ao reiniciar o Termux.
 BASE="$HOME/.local/share/opencode-termux"
 
